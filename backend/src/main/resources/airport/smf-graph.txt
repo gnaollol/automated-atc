@@ -1,0 +1,92 @@
+# SMF ground graph, simplified for north flow (landing 35L, takeoff 35R)
+# Source: OpenStreetMap (c) OpenStreetMap contributors, ODbL. Traced 2026-12-28.
+# Origin: Terminal B concourse (lat 38.6954, lon -121.5930). +x east, +y north, metres.
+# Lengths are straight-line distances rounded to 5 m; curved taxiways are a little longer in reality.
+
+# NODES: id, kind, x_m, y_m
+# kind = GATE | TAXI | RUNWAY_EXIT | RUNWAY_ENTRY | HOLD_SHORT | RUNWAY_END
+RWY35L_THR, RUNWAY_END, -737, -1288   # 35L landing threshold (south end of west runway)
+RWY35L_A8, RUNWAY_EXIT, -719, 113   # 35L exit onto taxiway A8 (main landing exit)
+RWY35L_A3, RUNWAY_EXIT, -704, 1290   # 35L last exit, A3 (fallback if A8 is missed)
+RWY35L_END, RUNWAY_END, -703, 1317   # north end of west runway
+A3_A, TAXI, -475, 1264   # A3 meets A
+A_A5, TAXI, -484, 614   # A at A5
+A_W, TAXI, -489, 229   # A meets W
+A_Y, TAXI, -490, 179   # A meets A8 and Y
+Y_B20, TAXI, -220, 174   # Y at gate B20 lead-in
+Y_B18, TAXI, -137, 175   # Y at gate B18 lead-in
+Y_B16, TAXI, -94, 174   # Y at gate B16 lead-in
+Y_B14, TAXI, -51, 174   # Y at gate B14 lead-in
+Y_B12, TAXI, 25, 173   # Y at gate B12 lead-in
+Y_B10, TAXI, 51, 172   # Y at gate B10 lead-in
+Y_B8, TAXI, 95, 172   # Y at gate B8 lead-in
+Y_B6, TAXI, 178, 170   # Y at gate B6 lead-in
+Y_Y2, TAXI, 333, 168   # Y meets Y2 (gate B4 lead-in)
+Y1_Y, TAXI, 600, 165   # Y meets Y1
+W_Y2, TAXI, 335, 250   # W connector to Y near Y2
+W_Y1, TAXI, 615, 246   # W meets Y1
+D_W, TAXI, 880, 242   # W meets D
+C1_Y2, TAXI, 332, 121   # Y2 meets C1
+Y1_C1, TAXI, 595, 84   # Y1 meets C1
+D_C1, TAXI, 879, 104   # C1 meets D
+D_SOUTH, TAXI, 862, -1227   # south end of D, start of D11
+HOLD_35R, HOLD_SHORT, 1040, -1245   # hold-short line for 35R on D11
+RWY35R_ENTRY, RUNWAY_ENTRY, 1090, -1248   # D11 joins the east runway
+RWY35R_THR, RUNWAY_END, 1089, -1317   # 35R threshold (south end of east runway)
+RWY35R_END, RUNWAY_END, 1124, 1294   # north end of east runway
+B20, GATE, -179, 84
+B18, GATE, -139, 85
+B16, GATE, -95, 86
+B14, GATE, -52, 81
+B12, GATE, -8, 83
+B10, GATE, 49, 71
+B8, GATE, 94, 67
+B6, GATE, 141, 75
+B4, GATE, 179, 72
+
+# EDGES: from, to, length_m [, flag]
+# no flag = two-way taxiway
+# ONEWAY  = only from -> to (runway exits and the runway entry)
+# RUNWAY  = part of a runway: used for landing and takeoff rolls, never for taxi routing
+RWY35L_THR, RWY35L_A8, 1400, RUNWAY
+RWY35L_A8, RWY35L_A3, 1175, RUNWAY
+RWY35L_A3, RWY35L_END, 25, RUNWAY
+RWY35R_THR, RWY35R_ENTRY, 70, RUNWAY
+RWY35R_ENTRY, RWY35R_END, 2540, RUNWAY
+RWY35L_A8, A_Y, 240, ONEWAY
+RWY35L_A3, A3_A, 230, ONEWAY
+A3_A, A_A5, 650
+A_A5, A_W, 385
+A_W, A_Y, 50
+A_Y, Y_B20, 270
+Y_B20, Y_B18, 85
+Y_B18, Y_B16, 45
+Y_B16, Y_B14, 45
+Y_B14, Y_B12, 75
+Y_B12, Y_B10, 25
+Y_B10, Y_B8, 45
+Y_B8, Y_B6, 85
+Y_B6, Y_Y2, 155
+Y_Y2, Y1_Y, 265
+A_W, W_Y2, 825
+W_Y2, W_Y1, 280
+W_Y1, D_W, 265
+W_Y2, Y_Y2, 80
+W_Y1, Y1_Y, 80
+Y1_Y, Y1_C1, 80
+Y_Y2, C1_Y2, 45
+C1_Y2, Y1_C1, 265
+Y1_C1, D_C1, 285
+D_W, D_C1, 140
+D_C1, D_SOUTH, 1330
+D_SOUTH, HOLD_35R, 180
+HOLD_35R, RWY35R_ENTRY, 50, ONEWAY
+B20, Y_B20, 100
+B18, Y_B18, 90
+B16, Y_B16, 90
+B14, Y_B14, 95
+B12, Y_B12, 95
+B10, Y_B10, 100
+B8, Y_B8, 105
+B6, Y_B6, 100
+B4, Y_Y2, 180
