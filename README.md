@@ -29,3 +29,6 @@ You will need Java 21, Maven & Node 24
 ``cd frontend && npm install && npm run dev``
 
 Afterwards, open http://localhost:5173.
+
+## Credits
+Airport layout based on data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
